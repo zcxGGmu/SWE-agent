@@ -92,7 +92,7 @@ def _get_gh_issue_data(issue_url: str, *, token: str = ""):
     for return format
     """
     owner, repo, issue_number = _parse_gh_issue_url(issue_url)
-    api = GhApi(token=token)
+    api = GhApi(token=token, sync=True)
     return api.issues.get(owner, repo, issue_number)  # type: ignore
 
 
@@ -100,7 +100,7 @@ def _get_problem_statement_from_github_issue(
     owner: str, repo: str, issue_number: str, *, token: str | None = ""
 ) -> str:
     """Return problem statement from github issue"""
-    api = GhApi(token=token)
+    api = GhApi(token=token, sync=True)
     issue = api.issues.get(owner, repo, issue_number)  # type: ignore
     title = issue.title if issue.title else ""
     body = issue.body if issue.body else ""
@@ -109,7 +109,7 @@ def _get_problem_statement_from_github_issue(
 
 def _get_associated_commit_urls(org: str, repo: str, issue_number: str, *, token: str = "") -> list[str]:
     """Return the URLs of commits that would close an issue."""
-    api = GhApi(token=token)
+    api = GhApi(token=token, sync=True)
     # Strangely the "pull_request" field of api.issues.get is often not set
     # so we have to go through the events to check if there's a commit
     events = api.issues.list_events(org, repo, issue_number)  # type: ignore

@@ -96,7 +96,7 @@ def open_pr(*, logger, token, env: SWEEnv, github_url, trajectory, _dry_run: boo
         f"to close [#{issue.number}]({issue_url}) ({issue.title}).\n\nCloses #{issue.number}."
     )
     body += "\n\n" + format_trajectory_markdown(trajectory, char_limit=60_000)
-    api = GhApi(token=token)
+    api = GhApi(token=token, sync=True)
     default_branch = api.repos.get(owner, repo).default_branch
     if not _dry_run:
         args = dict(
